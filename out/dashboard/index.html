@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Every protocol without a token, ranked by what its token would be worth.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="controls" aria-label="Board controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"></select>
+  <select id="chain" aria-label="Filter by chain"></select>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort the board">
+    <option value="rank">Sort: rank</option>
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age without a token</option>
+  </select>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th class="num">Age</th>
+        <th class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+
+<section class="detail" id="detail" hidden></section>
+
+<section class="live">
+  <h2>Already trading — the market's own values</h2>
+  <p class="note">These protocols have a token, so the board never ranks them. Their market-cap / TVL ratios are where the category multiples above come from.</p>
+  <table class="board slim">
+    <thead>
+      <tr>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th class="num">TVL</th>
+        <th class="num">Market cap</th>
+        <th class="num">Mcap / TVL</th>
+      </tr>
+    </thead>
+    <tbody id="live"></tbody>
+  </table>
+</section>
+
+<section class="method">
+  <h2>How the value is built</h2>
+  <p class="formula">implied = TVL × category multiple × growth × maturity × breadth</p>
+  <div class="method-grid">
+    <div>
+      <h3>Category multiple</h3>
+      <p>For each category, the median market-cap / TVL ratio of its live-token protocols. A DEX's token trades at a different multiple of TVL than a lender's, and the snapshot itself says so. Categories with fewer than three live protocols use the global median.</p>
+      <table class="mults" id="mults">
+        <thead><tr><th>Category</th><th class="num">Multiple</th><th class="num">Live sample</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div>
+      <h3>The other three factors</h3>
+      <ul>
+        <li><b>Growth:</b> 1 + clamped 7-day TVL change × 0.5. The change is clamped to −60%…+120%.</li>
+        <li><b>Maturity:</b> 0.6 + min(age, 1095 days) / 1095 × 0.4. Longer with no token, more value still unissued.</li>
+        <li><b>Breadth:</b> 1 + 0.05 per extra chain, at most 1.20. More chains, more farmers reached.</li>
+      </ul>
+      <h3>What this board is not</h3>
+      <p>It does not predict whether or when any protocol issues a token. An implied value is this radar's own claim from the snapshot's figures. A protocol "records no token" in DefiLlama's record; that is not proof it has none. Farm plans are a reader's checklist, not financial advice.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
